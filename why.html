@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      background-image: url("CE.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: red;
+    }
+
+    #iFeatures {
+      position: fixed;         
+      width: 50%;
+      height: 73px;
+      left: 0;
+      bottom: 126px;
+      background-color: rgba(0,39,62,.85);
+    }
+
+    .ticker {
+      position: absolute;
+      top: 25%;
+      left: 40px;
+      right: 10px;
+      bottom: 10%;
+      overflow: hidden;
+    }
+
+    .ticker p {
+      position: relative;
+      top: 0;
+      white-space: nowrap;
+      width: auto;
+      color: white;
+      margin: 0;
+    }
+
+    .ticker a {
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<h1>Why should you plan when used</h1>
+
+<div>
+ You should plan the powders usage as if you dont then your whey protein will not repair the muscle to its best capabilities and the casein wont optimise hypertrophy.
+</div>
+
+<div id="iFeatures">
+  <div class="ticker">
+    <ul>
+      <li><p><a href="#">casein</a></p></li>
+      <li><p><a href="#">protein</a></p></li>
+      <li><p><a href="#">whey</a></p></li>
+    </ul>
+  </div>
+</div>
+
+<script>
+$(document).ready(function() {
+
+  var block_arr = $('.ticker li p').map(function() { 
+    return $(this).get(0);
+  }).toArray();
+  
+  var ticker_item = $(block_arr[0]);
+
+
+  $(".ticker").html(ticker_item);
+
+  var ticker_width = $(".ticker").width();
+  var text_x = ticker_width;
+
+
+  ticker_item.css("left", text_x);
+
+  function scroll_ticker() {    
+    text_x--;
+    ticker_item.css("left", text_x);
+
+    if (text_x < -1 * ticker_item.width()) {
+
+      var currentIndex = block_arr.indexOf(ticker_item.get(0));
+      var nextIndex = (currentIndex + 1 === block_arr.length) ? 0 : currentIndex + 1;
+
+      ticker_item = $(block_arr[nextIndex]);
+      ticker_item.css("left", ticker_width);
+
+      $(".ticker").html(ticker_item);
+      text_x = ticker_width;
+    }
+  }
+
+  setInterval(scroll_ticker, 7);
+});
+</script>
+
+</body>
+</html>
